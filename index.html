@@ -1,0 +1,445 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css">
+
+<style>
+  :root {
+    --grad: linear-gradient(135deg, #E91E8C 0%, #FF5722 100%);
+    --pink: #E91E8C;
+    --orange: #FF5722;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #E0E0E0;
+    --bg: #F7F7F8;
+    --card: #ffffff;
+    --green: #1D9E75;
+    --amber: #EF9F27;
+    --red: #E24B4A;
+    /* network accents */
+    --yt: #FF0000;
+    --shorts: #FF4E45;
+    --reels: #C13584;
+    --stories: #E1306C;
+    --tiktok: #111111;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    padding: 0 0 60px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    background: var(--grad);
+    color: #fff;
+    padding: 32px 0 90px;
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .title { display: flex; align-items: center; gap: 14px; }
+  .title .disc {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: rgba(255,255,255,.18);
+    display: grid; place-items: center; font-size: 26px;
+    backdrop-filter: blur(6px);
+  }
+  .title h1 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .title p { font-size: 13px; opacity: .85; font-weight: 500; margin-top: 2px; }
+  .stat-strip { display: flex; gap: 26px; }
+  .stat-strip .s { text-align: right; }
+  .stat-strip .s .n { font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+  .stat-strip .s .l { font-size: 11px; opacity: .85; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+
+  /* Card that overlaps header */
+  .panel {
+    background: var(--card);
+    border: .5px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.06);
+    margin-top: -66px;
+    padding: 22px;
+  }
+
+  /* Add form */
+  form { display: grid; grid-template-columns: 1fr .8fr 1fr 1fr .9fr .9fr auto; gap: 12px; align-items: end; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .field input, .field select {
+    font-family: inherit; font-size: 14px; color: var(--ink);
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; outline: none; transition: border-color .15s, box-shadow .15s; width: 100%;
+  }
+  .field input:focus, .field select:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(233,30,140,.12); }
+  button.add {
+    font-family: inherit; font-size: 14px; font-weight: 700; color: #fff;
+    background: var(--grad); border: none; border-radius: 10px; padding: 11px 18px;
+    cursor: pointer; display: flex; align-items: center; gap: 7px; height: 41px; white-space: nowrap;
+    transition: transform .12s, filter .12s;
+  }
+  button.add:hover { filter: brightness(1.05); }
+  button.add:active { transform: scale(.97); }
+
+  /* Toolbar */
+  .toolbar { display: flex; align-items: center; gap: 10px; margin: 26px 0 14px; flex-wrap: wrap; }
+  .toolbar .search { position: relative; flex: 1; min-width: 200px; }
+  .toolbar .search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; }
+  .toolbar .search input {
+    width: 100%; font-family: inherit; font-size: 14px; padding: 10px 12px 10px 38px;
+    border: 1px solid var(--line); border-radius: 10px; outline: none; background: #fff;
+  }
+  .toolbar .search input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(233,30,140,.12); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .backup { display: flex; gap: 8px; margin-left: auto; }
+  .ghost {
+    font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted);
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 13px; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    transition: all .12s;
+  }
+  .ghost:hover { border-color: var(--pink); color: var(--pink); }
+  .ghost i { font-size: 15px; }
+  .chip {
+    font-size: 12.5px; font-weight: 600; padding: 8px 13px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--muted);
+    display: flex; align-items: center; gap: 6px; transition: all .12s;
+  }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .chip.active { color: #fff; border-color: transparent; }
+  .chip[data-net="Todas"].active { background: var(--ink); }
+  .chip[data-net="Youtube"].active { background: var(--yt); }
+  .chip[data-net="Shorts"].active { background: var(--shorts); }
+  .chip[data-net="Instagram (Reels)"].active { background: var(--reels); }
+  .chip[data-net="Instagram (Stories)"].active { background: var(--stories); }
+  .chip[data-net="TikTok"].active { background: var(--tiktok); }
+
+  /* Table */
+  .tablewrap { border: .5px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    text-align: left; font-size: 11px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .05em; padding: 13px 16px; background: #FAFAFA;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody td { padding: 13px 16px; font-size: 14px; border-bottom: .5px solid var(--line); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #FCFAFB; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    padding: 5px 10px; border-radius: 8px; color: #fff; white-space: nowrap;
+  }
+  .badge i { font-size: 14px; }
+  .b-Youtube { background: var(--yt); }
+  .b-Shorts { background: var(--shorts); }
+  .b-ig-reels { background: var(--reels); }
+  .b-ig-stories { background: var(--stories); }
+  .b-TikTok { background: var(--tiktok); }
+  .musica { font-weight: 700; }
+  .banda { color: var(--muted); }
+  .album { color: var(--muted); font-style: italic; }
+  .programa { color: var(--muted); }
+  .data { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .actions { text-align: right; white-space: nowrap; }
+  .iconbtn {
+    border: none; background: transparent; cursor: pointer; color: var(--muted);
+    width: 30px; height: 30px; border-radius: 8px; font-size: 18px; transition: all .12s;
+  }
+  .iconbtn:hover { background: #F0F0F0; color: var(--ink); }
+  .iconbtn.del:hover { background: #FDECEC; color: var(--red); }
+
+  /* Empty */
+  .empty { text-align: center; padding: 54px 20px; color: var(--muted); }
+  .empty i { font-size: 40px; opacity: .35; }
+  .empty p { margin-top: 10px; font-size: 15px; }
+  .empty span { font-size: 13px; opacity: .8; }
+
+  .foot { font-size: 12px; color: var(--muted); margin-top: 14px; text-align: center; }
+
+  @media (max-width: 860px) {
+    form { grid-template-columns: 1fr 1fr; }
+    button.add { grid-column: 1 / -1; justify-content: center; }
+    .stat-strip { gap: 18px; }
+    .album-col, .album-head { display: none; }
+    .programa-col, .programa-head { display: none; }
+  }
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="title">
+      <div class="disc"><i class="ti ti-vinyl"></i></div>
+      <div>
+        <h1>Músicas Publicadas</h1>
+        <p>Seu catálogo de tudo que já foi ao ar</p>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div class="s"><div class="n" id="statTotal">0</div><div class="l">Publicações</div></div>
+      <div class="s"><div class="n" id="statMusicas">0</div><div class="l">Músicas únicas</div></div>
+      <div class="s"><div class="n" id="statBandas">0</div><div class="l">Bandas</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="panel">
+    <form id="addForm">
+      <div class="field">
+        <label>Rede social</label>
+        <select id="f_rede" required>
+          <option value="Youtube">YouTube</option>
+          <option value="Shorts">Shorts</option>
+          <option value="Instagram (Reels)">Instagram (Reels)</option>
+          <option value="Instagram (Stories)">Instagram (Stories)</option>
+          <option value="TikTok">TikTok</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Data</label>
+        <input type="date" id="f_data" required>
+      </div>
+      <div class="field">
+        <label>Banda</label>
+        <input type="text" id="f_banda" placeholder="Ex: Foo Fighters" required>
+      </div>
+      <div class="field">
+        <label>Música</label>
+        <input type="text" id="f_musica" placeholder="Ex: Everlong" required>
+      </div>
+      <div class="field">
+        <label>Álbum</label>
+        <input type="text" id="f_album" placeholder="Opcional">
+      </div>
+      <div class="field">
+        <label>Programa</label>
+        <input type="text" id="f_programa" placeholder="Opcional">
+      </div>
+      <button type="submit" class="add"><i class="ti ti-plus"></i> Adicionar</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="search">
+        <i class="ti ti-search"></i>
+        <input type="text" id="search" placeholder="Buscar por música, banda, álbum ou programa...">
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="backup">
+        <button type="button" class="ghost" id="btnExport" title="Baixar backup dos dados"><i class="ti ti-download"></i> Exportar</button>
+        <button type="button" class="ghost" id="btnImport" title="Carregar dados de um backup"><i class="ti ti-upload"></i> Importar</button>
+        <input type="file" id="fileImport" accept="application/json" style="display:none">
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rede</th>
+            <th>Data</th>
+            <th>Banda</th>
+            <th>Música</th>
+            <th class="album-head">Álbum</th>
+            <th class="programa-head">Programa</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none">
+        <i class="ti ti-music-off"></i>
+        <p>Nenhuma publicação por aqui ainda</p>
+        <span>Adicione a primeira música no formulário acima.</span>
+      </div>
+    </div>
+    <div class="foot"><i class="ti ti-device-floppy" style="vertical-align:-2px"></i> Salvo automaticamente neste navegador. Use <b>Exportar</b> de vez em quando pra fazer backup.</div>
+  </div>
+</div>
+
+<script>
+const NETS = ["Youtube","Shorts","Instagram (Reels)","Instagram (Stories)","TikTok"];
+const NET_META = {
+  "Youtube":            { cls:"b-Youtube",    icon:"ti-brand-youtube", short:"YouTube" },
+  "Shorts":             { cls:"b-Shorts",     icon:"ti-brand-youtube", short:"Shorts" },
+  "Instagram (Reels)":  { cls:"b-ig-reels",   icon:"ti-brand-instagram", short:"Reels" },
+  "Instagram (Stories)":{ cls:"b-ig-stories", icon:"ti-brand-instagram", short:"Stories" },
+  "TikTok":             { cls:"b-TikTok",     icon:"ti-brand-tiktok", short:"TikTok" },
+};
+const NET_DOT = {
+  "Youtube":"#FF0000","Shorts":"#FF4E45","Instagram (Reels)":"#C13584",
+  "Instagram (Stories)":"#E1306C","TikTok":"#111111"
+};
+const KEY = "musicas:catalogo";
+
+let data = [];
+let filterNet = "Todas";
+let query = "";
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    data = raw ? JSON.parse(raw) : [];
+  } catch { data = []; }
+  render();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); }
+  catch (e) { console.error("Falha ao salvar", e); }
+}
+
+function fmtDate(iso) {
+  if (!iso) return "—";
+  const [y,m,d] = iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+
+function buildChips() {
+  const chips = document.getElementById("chips");
+  const opts = ["Todas", ...NETS];
+  chips.innerHTML = opts.map(n => {
+    const dot = n === "Todas" ? "#1a1a1a" : NET_DOT[n];
+    const lbl = n === "Todas" ? "Todas" : NET_META[n].short;
+    return `<button class="chip ${n===filterNet?'active':''}" data-net="${n}">
+      <span class="dot" style="background:${dot}"></span>${lbl}</button>`;
+  }).join("");
+  chips.querySelectorAll(".chip").forEach(c => {
+    c.onclick = () => { filterNet = c.dataset.net; buildChips(); render(); };
+  });
+}
+
+function updateStats() {
+  document.getElementById("statTotal").textContent = data.length;
+  document.getElementById("statMusicas").textContent =
+    new Set(data.map(d => (d.banda+"|"+d.musica).toLowerCase())).size;
+  document.getElementById("statBandas").textContent =
+    new Set(data.map(d => d.banda.toLowerCase())).size;
+}
+
+function render() {
+  updateStats();
+  const rows = document.getElementById("rows");
+  const empty = document.getElementById("empty");
+
+  let list = data.slice().sort((a,b) => (b.data||"").localeCompare(a.data||""));
+  if (filterNet !== "Todas") list = list.filter(d => d.rede === filterNet);
+  if (query) {
+    const q = query.toLowerCase();
+    list = list.filter(d =>
+      d.musica.toLowerCase().includes(q) ||
+      d.banda.toLowerCase().includes(q) ||
+      (d.album||"").toLowerCase().includes(q) ||
+      (d.programa||"").toLowerCase().includes(q));
+  }
+
+  if (list.length === 0) {
+    rows.innerHTML = "";
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+
+  rows.innerHTML = list.map(d => {
+    const m = NET_META[d.rede] || {cls:"", icon:"ti-music", short:d.rede};
+    return `<tr>
+      <td><span class="badge ${m.cls}"><i class="ti ${m.icon}"></i>${m.short}</span></td>
+      <td class="data">${fmtDate(d.data)}</td>
+      <td class="banda">${esc(d.banda)}</td>
+      <td class="musica">${esc(d.musica)}</td>
+      <td class="album-col album">${d.album ? esc(d.album) : "—"}</td>
+      <td class="programa-col programa">${d.programa ? esc(d.programa) : "—"}</td>
+      <td class="actions">
+        <button class="iconbtn del" title="Excluir" data-id="${d.id}"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join("");
+
+  rows.querySelectorAll(".del").forEach(b => {
+    b.onclick = () => {
+      data = data.filter(x => x.id !== b.dataset.id);
+      save(); render();
+    };
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+document.getElementById("addForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const entry = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    rede: document.getElementById("f_rede").value,
+    data: document.getElementById("f_data").value,
+    banda: document.getElementById("f_banda").value.trim(),
+    musica: document.getElementById("f_musica").value.trim(),
+    album: document.getElementById("f_album").value.trim(),
+    programa: document.getElementById("f_programa").value.trim(),
+  };
+  data.push(entry);
+  save();
+  e.target.reset();
+  document.getElementById("f_rede").focus();
+  render();
+});
+
+document.getElementById("search").addEventListener("input", (e) => {
+  query = e.target.value; render();
+});
+
+// Backup — exportar
+document.getElementById("btnExport").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const today = new Date().toISOString().slice(0,10);
+  a.href = url;
+  a.download = `musicas-publicadas-${today}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// Backup — importar
+document.getElementById("btnImport").addEventListener("click", () => {
+  document.getElementById("fileImport").click();
+});
+document.getElementById("fileImport").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+      if (!Array.isArray(imported)) throw new Error("formato");
+      const merge = confirm(
+        `O backup tem ${imported.length} publicação(ões).\n\n` +
+        `OK = juntar com o que já está aqui.\n` +
+        `Cancelar = substituir tudo pelo backup.`
+      );
+      if (merge) {
+        const ids = new Set(data.map(d => d.id));
+        imported.forEach(it => { if (!ids.has(it.id)) data.push(it); });
+      } else {
+        data = imported;
+      }
+      save(); render();
+    } catch {
+      alert("Não consegui ler esse arquivo. Use um backup exportado por este sistema.");
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+// default date = today
+document.getElementById("f_data").value = new Date().toISOString().slice(0,10);
+
+buildChips();
+load();
+</script>
